@@ -1,0 +1,33 @@
+userBalance = 1000
+
+while True:
+    
+    print("\nOptions:", "\n1. Check Balance", "\n2. Withdraw", "\n3. Exit")
+    
+    userOption = input("\nChoose operation: ")
+    
+    def balanceCheck():
+        print(f"\nYour current balance is {userBalance}.")
+    
+    def withdrawMoney():
+        global userBalance
+        try:
+            withdrawAmount = int(input("\nEnter amount: "))
+            if withdrawAmount <= userBalance:
+                print("\n", withdrawAmount, "has been withdrawn from account.")
+                userBalance -= withdrawAmount
+            else:
+                print("\nInsufficient funds")
+        except ValueError:
+                print("Invalid input")
+    
+
+    if userOption == "1":
+        balanceCheck()
+    elif userOption == "2":
+        withdrawMoney()
+    elif userOption == "3":
+        break
+    else:
+        print("Operation not found")
+        break
